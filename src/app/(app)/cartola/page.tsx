@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { CartolaUploadForm } from "./upload-form";
 import { ClasificarForm, type Categoria, type MovimientoPendiente } from "./clasificar-form";
@@ -110,7 +111,11 @@ export default async function CartolaPage() {
       {abonosPendientes.length > 0 && (
         <p className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600">
           Hay {abonosPendientes.length} abono(s) en la cartola. No aparecen acá
-          porque son ingresos: se registran desde Ventas.
+          porque son ingresos:{" "}
+          <Link href="/conciliacion" className="font-medium text-gray-900 underline">
+            se cruzan con las facturas en Conciliación
+          </Link>
+          .
         </p>
       )}
 
