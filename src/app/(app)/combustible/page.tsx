@@ -1,8 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
+import { faltantesDeConfiguracion } from "@/lib/tct/client";
 import { UploadForm } from "./upload-form";
 import { ConsumoManualForm } from "./manual-form";
 import { AssignSelect } from "./assign-select";
 import { AutoAssignButton } from "./auto-assign-button";
+import { TctSyncForm } from "./tct-sync-form";
 
 const money = new Intl.NumberFormat("es-CL", {
   style: "currency",
@@ -59,6 +61,7 @@ export default async function CombustiblePage() {
         </p>
       </div>
 
+      <TctSyncForm configurado={faltantesDeConfiguracion().length === 0} />
       <UploadForm />
       <ConsumoManualForm />
 
